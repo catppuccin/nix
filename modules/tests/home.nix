@@ -26,6 +26,7 @@ in
     # Use a different light flavor for some ports that support separate light
     # and dark themes, and keep the fallback to `flavor` for the others
     bat.lightFlavor = "latte";
+    broot.lightFlavor = "latte";
     fish.lightFlavor = "latte";
     foot.lightFlavor = "latte";
     kitty.lightFlavor = "latte";
