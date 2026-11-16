@@ -63,6 +63,17 @@ in
       description = "Global Catppuccin flavor for the light theme of ports that support separate light and dark themes. When null, each port uses its own flavor";
     };
 
+    useTerminalColors = lib.mkEnableOption ''
+      the terminal's ANSI colors for terminal programs that can't switch
+      between a light and a dark theme.
+
+      Their Catppuccin theme is disabled by default, and the ones whose default
+      colors don't come from the terminal are set to an ANSI color scheme
+      instead, so they follow the terminal when it switches between the light
+      and the dark flavor. Set `catppuccin.<port>.enable` to keep the Catppuccin
+      theme of a port
+    '';
+
     accent = lib.mkOption {
       type = catppuccinLib.types.accent;
       default = "mauve";
