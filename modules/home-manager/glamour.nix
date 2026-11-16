@@ -8,7 +8,10 @@ let
 in
 
 {
-  options.catppuccin.glamour = catppuccinLib.mkCatppuccinOption { name = "glamour"; };
+  options.catppuccin.glamour = catppuccinLib.mkCatppuccinOption {
+    name = "glamour";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     home.sessionVariables = {
