@@ -27,6 +27,7 @@ in
 {
   options.catppuccin.lazygit = catppuccinLib.mkCatppuccinOption {
     name = "lazygit";
+    terminalColorsSupport = true;
     accentSupport = true;
   };
 

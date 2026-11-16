@@ -8,7 +8,10 @@ let
 in
 
 {
-  options.catppuccin.nushell = catppuccinLib.mkCatppuccinOption { name = "nushell"; };
+  options.catppuccin.nushell = catppuccinLib.mkCatppuccinOption {
+    name = "nushell";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.nushell = {
