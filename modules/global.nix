@@ -63,16 +63,32 @@ in
       description = "Global Catppuccin flavor for the light theme of ports that support separate light and dark themes. When null, each port uses its own flavor";
     };
 
-    useTerminalColors = lib.mkEnableOption ''
-      the terminal's ANSI colors for terminal programs that can't switch
-      between a light and a dark theme.
+    useTerminalColors =
+      lib.mkEnableOption ''
+        the terminal's ANSI colors for terminal programs that can't switch
+        between a light and a dark theme.
 
-      Their Catppuccin theme is disabled by default, and the ones whose default
-      colors don't come from the terminal are set to an ANSI color scheme
-      instead, so they follow the terminal when it switches between the light
-      and the dark flavor. Set `catppuccin.<port>.enable` to keep the Catppuccin
-      theme of a port
-    '';
+        A single Catppuccin flavor would look out of place, or be hard to read,
+        once the terminal switches to the other one. So their Catppuccin theme
+        is disabled by default, and the ones whose default colors don't come
+        from the terminal are set to an ANSI color scheme instead, so they
+        follow the terminal. Set `catppuccin.<port>.enable` to keep the
+        Catppuccin theme of a port.
+
+        Enabled by default when the global light and dark flavors differ
+      ''
+      // {
+        default =
+          let
+            inherit (config.catppuccin) flavor lightFlavor darkFlavor;
+          in
+          (if lightFlavor != null then lightFlavor else flavor)
+          != (if darkFlavor != null then darkFlavor else flavor);
+        defaultText = lib.literalExpression ''
+          (if catppuccin.lightFlavor != null then catppuccin.lightFlavor else catppuccin.flavor)
+          != (if catppuccin.darkFlavor != null then catppuccin.darkFlavor else catppuccin.flavor)
+        '';
+      };
 
     accent = lib.mkOption {
       type = catppuccinLib.types.accent;
