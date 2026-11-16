@@ -179,6 +179,7 @@ lib.makeExtensible (ctp: {
     - [accentSupport] Add an `accent` option (defaults to `false`)
     - [darkLightSupport] Add `lightFlavor` and `darkFlavor` options, for ports that can switch between a light and a dark theme (defaults to `false`)
     - [flavorOption] The port's `flavor` option, used by `lightFlavor` and `darkFlavor` (defaults to `options.catppuccin.${name}.flavor`)
+    - [terminalColorsSupport] Whether the program can use the terminal's ANSI colors instead, which disables the port by default when `catppuccin.useTerminalColors` is set (defaults to `false`)
   */
   mkCatppuccinOption =
     {
@@ -203,16 +204,25 @@ lib.makeExtensible (ctp: {
       accentSupport ? false,
       darkLightSupport ? false,
       flavorOption ? options.catppuccin.${name}.flavor,
+      terminalColorsSupport ? false,
     }:
 
     {
       enable =
         mkEnableOption "Catppuccin theme for ${name}"
         // (
-          {
-            inherit default;
-          }
-          // optionalAttrs (defaultText != null) { inherit defaultText; }
+          if terminalColorsSupport then
+            {
+              default = default && !config.catppuccin.useTerminalColors;
+            }
+            // optionalAttrs (defaultText != null) {
+              defaultText = "${defaultText} && !catppuccin.useTerminalColors";
+            }
+          else
+            {
+              inherit default;
+            }
+            // optionalAttrs (defaultText != null) { inherit defaultText; }
         );
 
       flavor = mkOption {
@@ -256,6 +266,29 @@ lib.makeExtensible (ctp: {
         lightFlavor = mkVariantOption "light";
       }
     );
+
+  /**
+    Whether a port created with `terminalColorsSupport` should set its
+    program to an ANSI color scheme, which follows the terminal colors
+
+    # Example
+
+    ```
+    mkIf (useTerminalColors config.catppuccin.btop) { ... }
+    ```
+
+    # Type
+
+    ```
+    useTerminalColors :: AttrSet -> Bool
+    ```
+
+    # Arguments
+
+    - [cfg] The port's options
+  */
+  useTerminalColors =
+    cfg: config.catppuccin.enable && config.catppuccin.useTerminalColors && !cfg.enable;
 
   /**
     Returns the current release version of nixos or home-manager.
