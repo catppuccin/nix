@@ -2,7 +2,7 @@
   description = "Soothing pastel theme for Nix";
 
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixpkgs-unstable/nixexprs.tar.zst";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
   };
 
   outputs =
