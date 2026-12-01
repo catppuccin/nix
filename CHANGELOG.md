@@ -1,5 +1,54 @@
 # Changelog
 
+## [26.11](https://github.com/catppuccin/nix/releases/tag/v26.11) - 2026-12-01
+
+### 🚨 Breaking Changes
+
+- **home-manager/gemini-cli**: remove by [@isabelroses](https://github.com/isabelroses)
+- **home-manager/gtk**: drop removal warning by [@isabelroses](https://github.com/isabelroses)
+- **nixos/sddm**: drop accentColor removal by [@isabelroses](https://github.com/isabelroses)
+
+### 🚀 Features
+
+- **darwin**: init by [@isabelroses](https://github.com/isabelroses)
+- **global**: add `autoEnable` and make `enable = false` disable all modules by [@ThinkChaos](https://github.com/ThinkChaos)
+- **home-manager**: add support for obsidian by [@nickthegroot](https://github.com/nickthegroot)
+- **home-manager**: add support for clipse by [@saadndm](https://github.com/saadndm)
+- **home-manager/cursors**: support global enable by [@isabelroses](https://github.com/isabelroses)
+- **home-manager/cursors**: support global enable v2 by [@fredclausen](https://github.com/fredclausen)
+- **home-manager/fzf**: use fzfrc file by [@isabelroses](https://github.com/isabelroses)
+- **home-manager/gemini-cli**: remove IFD by [@isabelroses](https://github.com/isabelroses)
+- **nixos/fish**: init by [@isabelroses](https://github.com/isabelroses)
+- match pname for whiskers with one in nixpkgs by [@TimaFrolov](https://github.com/TimaFrolov)
+
+### 🐛 Bug Fixes
+
+- **foot**: use the correct config path by [@nonsymplectic](https://github.com/nonsymplectic)
+- **global**: typo
+- **home-manager/cursors**: v3 by [@isabelroses](https://github.com/isabelroses)
+- **home-manager/vscode**: Aligns VS Code profile lookup with instance names by [@ercao](https://github.com/ercao)
+- **hyprlock**: handle pin hyprland.conf files by [@isabelroses](https://github.com/isabelroses)
+- **pkgs/firefox**: appease absolute path lint by [@KP64](https://github.com/KP64)
+
+### 📚 Documentation
+
+- add 26.05 changelog by [@isabelroses](https://github.com/isabelroses)
+- build docs for 26.11
+- use zstd nixpkgs archives
+- update 26.11 option source links
+
+### New Contributors
+
+* [@JesusMtnez](https://github.com/JesusMtnez) made their first contribution in [#1050](https://github.com/catppuccin/nix/issues/1050)
+* [@ThinkChaos](https://github.com/ThinkChaos) made their first contribution in [#817](https://github.com/catppuccin/nix/issues/817)
+* [@TimaFrolov](https://github.com/TimaFrolov) made their first contribution in [#1065](https://github.com/catppuccin/nix/issues/1065)
+* [@delafthi](https://github.com/delafthi) made their first contribution in [#1056](https://github.com/catppuccin/nix/issues/1056)
+* [@ercao](https://github.com/ercao) made their first contribution in [#977](https://github.com/catppuccin/nix/issues/977)
+* [@nonsymplectic](https://github.com/nonsymplectic) made their first contribution in [#1018](https://github.com/catppuccin/nix/issues/1018)
+* [@phucisstupid](https://github.com/phucisstupid) made their first contribution in [#1049](https://github.com/catppuccin/nix/issues/1049)
+* [@saadndm](https://github.com/saadndm) made their first contribution in [#996](https://github.com/catppuccin/nix/issues/996)
+* [@sophuric](https://github.com/sophuric) made their first contribution in [#980](https://github.com/catppuccin/nix/issues/980)
+
 ## [26.05](https://github.com/catppuccin/nix/releases/tag/v26.05) - 2026-05-25
 
 ### 🚨 Breaking Changes

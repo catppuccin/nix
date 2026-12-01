@@ -68,6 +68,7 @@ postprocessors = [
 commit_preprocessors = [
   # Remove issue numbers
   { pattern = '\((\w+\s)?#([0-9]+)\)', replace = "" },
+  { pattern = '^(\w+)!\(([^)]+)\):', replace = "${1}(${2})!:" },
 ]
 
 commit_parsers = [
