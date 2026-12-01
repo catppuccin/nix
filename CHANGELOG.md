@@ -35,7 +35,6 @@
 - add 26.05 changelog by [@isabelroses](https://github.com/isabelroses)
 - build docs for 26.11
 - use zstd nixpkgs archives
-- update 26.11 option source links
 
 ### New Contributors
 
