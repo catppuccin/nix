@@ -23,7 +23,7 @@ You can set `catppuccin.enable` globally through home-manager
 We support both the `unstable` branch and latest stable. This is done through two branches in our repository:
 
 - `main`: for unstable users
-- `release-x.x`: for the latest stable release (i.e., `release-25.05`)
+- `release-x.x`: for the latest stable release (i.e., `release-26.11`)
 
 ## How do I fix the error: `... during evaluation because the option 'allow-import-from-derivation' is disabled`
 
