@@ -16,7 +16,7 @@ First, we need to add the project to our inputs so we can use it in our configur
 ```nix
 {
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     catppuccin.url = "github:catppuccin/nix";
   };
 }
@@ -29,7 +29,7 @@ First, we need to add the project to our inputs so we can use it in our configur
 ```nix
 {
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-26.11/nixexprs.tar.zst";
     catppuccin.url = "github:catppuccin/nix/release-26.11";
   };
 }
@@ -84,7 +84,7 @@ By the end, you should have a flake.nix that looks something like this
 ```nix
 {
   inputs = {
-    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.xz";
+    nixpkgs.url = "https://channels.nixos.org/nixos-unstable/nixexprs.tar.zst";
     catppuccin.url = "github:catppuccin/nix";
     home-manager = {
       url = "github:nix-community/home-manager";
