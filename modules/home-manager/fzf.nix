@@ -25,11 +25,23 @@ in
     '')
   ];
 
-  options.catppuccin.fzf = catppuccinLib.mkCatppuccinOption { name = "fzf"; };
-
-  config = lib.mkIf enable {
-    home.sessionVariables = {
-      FZF_DEFAULT_OPTS_FILE = "${sources.fzf}/catppuccin-fzf-${cfg.flavor}.rc";
-    };
+  options.catppuccin.fzf = catppuccinLib.mkCatppuccinOption {
+    name = "fzf";
+    terminalColorsSupport = true;
   };
+
+  config = lib.mkMerge [
+    (lib.mkIf enable {
+      home.sessionVariables = {
+        FZF_DEFAULT_OPTS_FILE = "${sources.fzf}/catppuccin-fzf-${cfg.flavor}.rc";
+      };
+    })
+
+    # The default color scheme uses fixed 256 colors meant for a dark background
+    (lib.mkIf (catppuccinLib.useTerminalColors cfg && config.programs.fzf.enable) {
+      home.sessionVariables = {
+        FZF_DEFAULT_OPTS_FILE = lib.mkDefault "${pkgs.writeText "fzf-terminal-colors.rc" "--color=base16"}";
+      };
+    })
+  ];
 }

@@ -8,7 +8,10 @@ let
 in
 
 {
-  options.catppuccin.starship = catppuccinLib.mkCatppuccinOption { name = "starship"; };
+  options.catppuccin.starship = catppuccinLib.mkCatppuccinOption {
+    name = "starship";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.starship = {
