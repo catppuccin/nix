@@ -19,6 +19,7 @@
   ./fcitx5.nix
   ./firefox.nix
   ./fish.nix
+  ./foliate.nix
   ./foot.nix
   ./freetube.nix
   ./fuzzel.nix
