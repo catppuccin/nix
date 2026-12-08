@@ -60,6 +60,7 @@ in
       };
     };
     fish.enable = true;
+    foliate.enable = isLinux;
     foot.enable = isLinux;
     freetube.enable = isLinux;
     fuzzel.enable = isLinux;

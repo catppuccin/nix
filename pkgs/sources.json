@@ -84,6 +84,11 @@
     "lastModified": "2026-03-13",
     "rev": "5fc5ae9c2ec22eb376cb03ce76f0d262a38960f3"
   },
+  "foliate": {
+    "hash": "sha256-7QWl7XlCbWu4kKOe2YtJwRT+tw/FZa82zRphZ3TzA/g=",
+    "lastModified": "2024-07-12",
+    "rev": "31ef6e1bfd24ff1c14c6701a00f925ed8ba0be7f"
+  },
   "foot": {
     "hash": "sha256-lFa5EpoLkrZcC80YDHyVOTnwYOCNybznlD80NkgVLYs=",
     "lastModified": "2026-04-25",
