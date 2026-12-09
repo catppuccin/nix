@@ -34,6 +34,7 @@ in
     nvim.lightFlavor = "latte";
     rio.lightFlavor = "latte";
     vscodium.profiles.default.lightFlavor = "latte";
+    wezterm.lightFlavor = "latte";
     yazi.lightFlavor = "latte";
     zed.lightFlavor = "latte";
     zellij.lightFlavor = "latte";
