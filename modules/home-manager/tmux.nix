@@ -10,16 +10,21 @@ let
 in
 
 {
-  options.catppuccin.tmux = catppuccinLib.mkCatppuccinOption { name = "tmux"; } // {
-    extraConfig = lib.mkOption {
-      type = lib.types.lines;
-      description = "Additional configuration for the catppuccin plugin.";
-      default = "";
-      example = ''
-        set -g @catppuccin_status_modules_right "application session user host date_time"
-      '';
+  options.catppuccin.tmux =
+    catppuccinLib.mkCatppuccinOption {
+      name = "tmux";
+      terminalColorsSupport = true;
+    }
+    // {
+      extraConfig = lib.mkOption {
+        type = lib.types.lines;
+        description = "Additional configuration for the catppuccin plugin.";
+        default = "";
+        example = ''
+          set -g @catppuccin_status_modules_right "application session user host date_time"
+        '';
+      };
     };
-  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.tmux = {

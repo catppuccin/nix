@@ -23,6 +23,27 @@ in
     # `home.pointerCursor` asserts the Linux platform, so only enable there
     cursors.enable = isLinux;
 
+    # Use a different light flavor for some ports that support separate light
+    # and dark themes, and keep the fallback to `flavor` for the others
+    bat.lightFlavor = "latte";
+    broot.lightFlavor = "latte";
+    fish.lightFlavor = "latte";
+    foot.lightFlavor = "latte";
+    # herdr only ships Mocha and Latte, so also exercise the color overrides
+    herdr = {
+      darkFlavor = "macchiato";
+      lightFlavor = "latte";
+    };
+    kitty.lightFlavor = "latte";
+    lazygit.lightFlavor = "latte";
+    nvim.lightFlavor = "latte";
+    rio.lightFlavor = "latte";
+    vscodium.profiles.default.lightFlavor = "latte";
+    wezterm.lightFlavor = "latte";
+    yazi.lightFlavor = "latte";
+    zed.lightFlavor = "latte";
+    zellij.lightFlavor = "latte";
+
     # we install the themes but don't apply them so we can test kvantum, qt5ct
     # and qt6ct
     kvantum.assertStyle = false;
@@ -71,6 +92,7 @@ in
     gitui.enable = true;
     halloy.enable = true;
     helix.enable = true;
+    herdr.enable = true;
     hyprlock.enable = isLinux;
     imv.enable = isLinux;
     k9s.enable = true;

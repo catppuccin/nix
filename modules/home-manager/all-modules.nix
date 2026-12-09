@@ -32,6 +32,7 @@
   ./gtk.nix
   ./halloy.nix
   ./helix.nix
+  ./herdr.nix
   ./hyprland.nix
   ./hyprlock.nix
   ./hyprtoolkit.nix
