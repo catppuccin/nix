@@ -22,20 +22,32 @@ let
     else
       "${config.home.homeDirectory}/Library/Application Support";
   configFile = "${configDirectory}/lazygit/config.yml";
+
+  themeFile = flavor: "${sources.lazygit}/${flavor}/${cfg.accent}.yml";
+
+  # lazygit applies these over `gui.theme` depending on whether the terminal
+  # background is dark or light, and switches when the terminal does
+  darkLightThemeFile =
+    pkgs.runCommand "catppuccin-lazygit-${cfg.darkFlavor}-${cfg.lightFlavor}-${cfg.accent}.yml"
+      { nativeBuildInputs = [ pkgs.yq ]; }
+      ''
+        yq -y -s '{gui: {darkTheme: .[0].gui.theme, lightTheme: .[1].gui.theme}}' \
+          ${themeFile cfg.darkFlavor} ${themeFile cfg.lightFlavor} > $out
+      '';
 in
 
 {
   options.catppuccin.lazygit = catppuccinLib.mkCatppuccinOption {
     name = "lazygit";
-    terminalColorsSupport = true;
     accentSupport = true;
+    darkLightSupport = true;
   };
 
   config = lib.mkIf enable {
     home.sessionVariables =
       let
         configFiles = [
-          "${sources.lazygit}/${cfg.flavor}/${cfg.accent}.yml"
+          (if cfg.lightFlavor == cfg.darkFlavor then themeFile cfg.darkFlavor else "${darkLightThemeFile}")
         ]
         ++ lib.optional (config.programs.lazygit.settings != { }) configFile;
       in

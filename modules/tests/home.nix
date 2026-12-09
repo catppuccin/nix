@@ -30,6 +30,7 @@ in
     fish.lightFlavor = "latte";
     foot.lightFlavor = "latte";
     kitty.lightFlavor = "latte";
+    lazygit.lightFlavor = "latte";
     nvim.lightFlavor = "latte";
     rio.lightFlavor = "latte";
     vscodium.profiles.default.lightFlavor = "latte";
