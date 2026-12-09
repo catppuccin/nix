@@ -29,6 +29,11 @@ in
     broot.lightFlavor = "latte";
     fish.lightFlavor = "latte";
     foot.lightFlavor = "latte";
+    # herdr only ships Mocha and Latte, so also exercise the color overrides
+    herdr = {
+      darkFlavor = "macchiato";
+      lightFlavor = "latte";
+    };
     kitty.lightFlavor = "latte";
     lazygit.lightFlavor = "latte";
     nvim.lightFlavor = "latte";
@@ -87,6 +92,7 @@ in
     gitui.enable = true;
     halloy.enable = true;
     helix.enable = true;
+    herdr.enable = true;
     hyprlock.enable = isLinux;
     imv.enable = isLinux;
     k9s.enable = true;
