@@ -215,9 +215,9 @@
     "rev": "be3d0ee1ba0fc26baf7a47c2aa7032b7541deb0f"
   },
   "nushell": {
-    "hash": "sha256-124T2pCmwirl8eLAy3h1fDOQZJf//3KJ7GwIP+u6YQ4=",
-    "lastModified": "2025-12-24",
-    "rev": "815dfc6ea61f2746ff27b54ef425cfeb7b51dda8"
+    "hash": "sha256-SjAqEBV3K1/HAC/O7vDwBsgtzMSX/5p11OX2C3OYfOo=",
+    "lastModified": "2026-12-10",
+    "rev": "641a1b47769c7423391d6dc64a6d934ebfcf1860"
   },
   "nvim": {
     "hash": "sha256-EVTNyE0tkPAAgp55sHjxEGtY25sSqSs9nmI4liPJxm4=",
