@@ -52,6 +52,25 @@ lib.makeExtensible (ctp: {
   };
 
   /**
+    The Catppuccin color palette loaded from the local `pkgs/palette.json`
+    to avoid IFD in modules that need direct access to palette values.
+
+    # Example
+
+    ```nix
+    palette.mocha.colors.base.hex
+    => "#1e1e2e"
+    ```
+
+    # Type
+
+    ```
+    palette :: AttrSet
+    ```
+  */
+  palette = importJSON ../../pkgs/palette.json;
+
+  /**
     Capitalize the first letter in a string, and change the final "e" into "é" if the
     original string is "frappe"
 
