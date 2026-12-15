@@ -11,6 +11,7 @@ in
 {
   options.catppuccin.gh-dash = catppuccinLib.mkCatppuccinOption {
     name = "gh-dash";
+    terminalColorsSupport = true;
     accentSupport = true;
   };
 

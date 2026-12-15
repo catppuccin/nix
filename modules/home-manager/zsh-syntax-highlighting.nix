@@ -15,6 +15,7 @@ in
   options = {
     catppuccin.zsh-syntax-highlighting = catppuccinLib.mkCatppuccinOption {
       name = "Zsh Syntax Highlighting";
+      terminalColorsSupport = true;
     };
   };
 

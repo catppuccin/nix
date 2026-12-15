@@ -8,7 +8,10 @@ let
 in
 
 {
-  options.catppuccin.gitui = catppuccinLib.mkCatppuccinOption { name = "gitui"; };
+  options.catppuccin.gitui = catppuccinLib.mkCatppuccinOption {
+    name = "gitui";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.gitui.theme = builtins.path {

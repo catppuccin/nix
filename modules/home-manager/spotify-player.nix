@@ -10,6 +10,7 @@ in
 {
   options.catppuccin.spotify-player = catppuccinLib.mkCatppuccinOption {
     name = "spotify-player";
+    terminalColorsSupport = true;
   };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {

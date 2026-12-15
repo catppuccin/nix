@@ -1,22 +1,45 @@
 { catppuccinLib }:
-{ config, lib, ... }:
+{
+  config,
+  lib,
+  options,
+  ...
+}:
 let
   cfg = config.catppuccin.nvim;
 
   defaultConfig = {
     compile_path = lib.generators.mkLuaInline "compile_path";
-    flavour = cfg.flavor;
-  };
+  }
+  // (
+    if cfg.lightFlavor == cfg.darkFlavor then
+      { flavour = cfg.darkFlavor; }
+    else
+      # Pick the flavor from `background`, which neovim detects from the terminal
+      {
+        flavour = "auto";
+        background = {
+          dark = cfg.darkFlavor;
+          light = cfg.lightFlavor;
+        };
+      }
+  );
 in
 {
-  options.catppuccin.nvim = catppuccinLib.mkCatppuccinOption { name = "neovim"; } // {
-    settings = lib.mkOption {
-      description = "Extra settings that will be passed to the setup function.";
-      default = { };
-      type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.anything; };
-      apply = lib.recursiveUpdate defaultConfig;
+  options.catppuccin.nvim =
+    catppuccinLib.mkCatppuccinOption {
+      name = "neovim";
+      darkLightSupport = true;
+      flavorOption = options.catppuccin.nvim.flavor;
+    }
+    // {
+      settings = lib.mkOption {
+        description = "Extra settings that will be passed to the setup function.";
+        default = { };
+        type = lib.types.submodule { freeformType = lib.types.attrsOf lib.types.anything; };
+        apply = lib.recursiveUpdate defaultConfig;
+      };
     };
-  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.neovim = {

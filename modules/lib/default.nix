@@ -177,6 +177,9 @@ lib.makeExtensible (ctp: {
     - [default] Default `enable` option value (defaults to `if useGlobalEnable then config.catppuccin.autoEnable else false`)
     - [defaultText] Default `enable` option text (automatic if `null`, defaults to `if useGlobalEnable then "config.catppuccin.autoEnable" else null`)
     - [accentSupport] Add an `accent` option (defaults to `false`)
+    - [darkLightSupport] Add `lightFlavor` and `darkFlavor` options, for ports that can switch between a light and a dark theme (defaults to `false`)
+    - [flavorOption] The port's `flavor` option, used by `lightFlavor` and `darkFlavor` (defaults to `options.catppuccin.${name}.flavor`)
+    - [terminalColorsSupport] Whether the program can use the terminal's ANSI colors instead, which disables the port by default when `catppuccin.useTerminalColors` is set (defaults to `false`)
   */
   mkCatppuccinOption =
     {
@@ -199,16 +202,27 @@ lib.makeExtensible (ctp: {
           false,
       defaultText ? if useGlobalEnable then "catppuccin.autoEnable" else null,
       accentSupport ? false,
+      darkLightSupport ? false,
+      flavorOption ? options.catppuccin.${name}.flavor,
+      terminalColorsSupport ? false,
     }:
 
     {
       enable =
         mkEnableOption "Catppuccin theme for ${name}"
         // (
-          {
-            inherit default;
-          }
-          // optionalAttrs (defaultText != null) { inherit defaultText; }
+          if terminalColorsSupport then
+            {
+              default = default && !config.catppuccin.useTerminalColors;
+            }
+            // optionalAttrs (defaultText != null) {
+              defaultText = "${defaultText} && !catppuccin.useTerminalColors";
+            }
+          else
+            {
+              inherit default;
+            }
+            // optionalAttrs (defaultText != null) { inherit defaultText; }
         );
 
       flavor = mkOption {
@@ -225,7 +239,56 @@ lib.makeExtensible (ctp: {
         defaultText = "catppuccin.accent";
         description = "Catppuccin accent for ${name}";
       };
-    };
+    }
+    // optionalAttrs darkLightSupport (
+      let
+        # A flavor set on the port wins over the global light/dark flavor, which
+        # wins over the global flavor. This keeps existing
+        # `catppuccin.<port>.flavor` settings working.
+        mkVariantOption =
+          variant:
+          let
+            global = "${variant}Flavor";
+          in
+          mkOption {
+            type = ctp.types.flavor;
+            default =
+              if flavorOption.highestPrio == 1500 && config.catppuccin.${global} != null then
+                config.catppuccin.${global}
+              else
+                flavorOption.value;
+            defaultText = "the flavor of ${name} if set, otherwise catppuccin.${global} if not null, otherwise catppuccin.flavor";
+            description = "Catppuccin ${variant} flavor for ${name}";
+          };
+      in
+      {
+        darkFlavor = mkVariantOption "dark";
+        lightFlavor = mkVariantOption "light";
+      }
+    );
+
+  /**
+    Whether a port created with `terminalColorsSupport` should set its
+    program to an ANSI color scheme, which follows the terminal colors
+
+    # Example
+
+    ```
+    mkIf (useTerminalColors config.catppuccin.btop) { ... }
+    ```
+
+    # Type
+
+    ```
+    useTerminalColors :: AttrSet -> Bool
+    ```
+
+    # Arguments
+
+    - [cfg] The port's options
+  */
+  useTerminalColors =
+    cfg: config.catppuccin.enable && config.catppuccin.useTerminalColors && !cfg.enable;
 
   /**
     Returns the current release version of nixos or home-manager.
