@@ -8,7 +8,10 @@ let
 in
 
 {
-  options.catppuccin.aerc = catppuccinLib.mkCatppuccinOption { name = "aerc"; };
+  options.catppuccin.aerc = catppuccinLib.mkCatppuccinOption {
+    name = "aerc";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.aerc = {

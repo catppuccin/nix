@@ -11,6 +11,7 @@ in
 {
   options.catppuccin.atuin = catppuccinLib.mkCatppuccinOption {
     name = "atuin";
+    terminalColorsSupport = true;
     accentSupport = true;
   };
 

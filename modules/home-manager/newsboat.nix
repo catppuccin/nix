@@ -9,7 +9,10 @@ let
 in
 
 {
-  options.catppuccin.newsboat = catppuccinLib.mkCatppuccinOption { name = "newsboat"; };
+  options.catppuccin.newsboat = catppuccinLib.mkCatppuccinOption {
+    name = "newsboat";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.newsboat = {

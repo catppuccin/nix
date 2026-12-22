@@ -7,7 +7,10 @@ let
 in
 
 {
-  options.catppuccin.bottom = catppuccinLib.mkCatppuccinOption { name = "bottom"; };
+  options.catppuccin.bottom = catppuccinLib.mkCatppuccinOption {
+    name = "bottom";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf (config.catppuccin.enable && cfg.enable) {
     programs.bottom = {
