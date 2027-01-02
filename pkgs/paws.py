@@ -21,6 +21,7 @@ FETCH_ARGS = [
 ]
 
 SOURCES_FILE = ROOT / "sources.json"
+PALETTE_FILE = ROOT / "palette.json"
 
 
 fetch_port_sem = asyncio.Semaphore(cpu_count())
@@ -51,16 +52,30 @@ def update_file_with(old_sources: dict, new_sources: dict):
 		print("⚠ No updates made")
 
 
+def update_palette(store_path: str):
+	"""Copy palette.json from the fetched catppuccin/palette source only when needed"""
+	src = Path(store_path) / "palette.json"
+	new_content = src.read_text(encoding="utf-8")
+	old_content = PALETTE_FILE.read_text(encoding="utf-8") if PALETTE_FILE.exists() else None
+	if new_content != old_content:
+		PALETTE_FILE.write_text(new_content, encoding="utf-8")
+		print("🎨 Updated palette.json")
+
+
 async def handle_port(sources: dict, port: str, remove=False):
 	"""Handle updating a port in the given sources"""
 	if remove:
 		sources.pop(port, None)
+		if port == "palette":
+			PALETTE_FILE.unlink(missing_ok=True)
 		print(f"💣 Removed {port}")
 	else:
 		data = await fetch_port(port)
 		locked = data["locked"]
 		last_modified = datetime.fromtimestamp(int(locked["lastModified"]), tz = timezone.utc).strftime('%Y-%m-%d')
 		sources[port] = {"rev": locked["rev"], "hash": data["hash"], "lastModified": last_modified}
+		if port == "palette":
+			update_palette(data["storePath"])
 
 
 async def main():
