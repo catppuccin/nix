@@ -10,9 +10,14 @@ let
 in
 
 {
-  options.catppuccin.cava = catppuccinLib.mkCatppuccinOption { name = "cava"; } // {
-    transparent = lib.mkEnableOption "transparent version of flavor";
-  };
+  options.catppuccin.cava =
+    catppuccinLib.mkCatppuccinOption {
+      name = "cava";
+      terminalColorsSupport = true;
+    }
+    // {
+      transparent = lib.mkEnableOption "transparent version of flavor";
+    };
 
   config = lib.mkIf enable {
     xdg.configFile."cava/themes/catppuccin".source = sources.cava + "/${flavor}.cava";

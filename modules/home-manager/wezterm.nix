@@ -5,7 +5,17 @@ let
   cfg = config.catppuccin.wezterm;
 
   defaultConfig = {
-    inherit (cfg) flavor accent;
+    inherit (cfg) accent;
+    flavor = cfg.darkFlavor;
+  }
+  # The plugin picks one of these from the OS appearance, and wezterm reloads
+  # its config when the appearance changes
+  // lib.optionalAttrs (cfg.lightFlavor != cfg.darkFlavor) {
+    sync = true;
+    sync_flavors = {
+      dark = cfg.darkFlavor;
+      light = cfg.lightFlavor;
+    };
   };
 in
 {
@@ -13,6 +23,7 @@ in
     catppuccinLib.mkCatppuccinOption {
       name = "wezterm";
       accentSupport = true;
+      darkLightSupport = true;
     }
     // {
       apply = lib.mkOption {

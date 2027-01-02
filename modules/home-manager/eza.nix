@@ -11,6 +11,7 @@ in
 {
   options.catppuccin.eza = catppuccinLib.mkCatppuccinOption {
     name = "eza";
+    terminalColorsSupport = true;
     accentSupport = true;
   };
 

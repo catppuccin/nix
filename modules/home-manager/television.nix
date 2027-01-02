@@ -11,6 +11,7 @@ in
 {
   options.catppuccin.television = catppuccinLib.mkCatppuccinOption {
     name = "television";
+    terminalColorsSupport = true;
     accentSupport = true;
   };
 

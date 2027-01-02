@@ -9,7 +9,10 @@ let
 in
 
 {
-  options.catppuccin.delta = catppuccinLib.mkCatppuccinOption { name = "delta"; };
+  options.catppuccin.delta = catppuccinLib.mkCatppuccinOption {
+    name = "delta";
+    terminalColorsSupport = true;
+  };
 
   config = lib.mkIf enable {
     programs.delta.options.features = "catppuccin-${cfg.flavor}";
